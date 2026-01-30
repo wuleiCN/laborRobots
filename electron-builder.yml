@@ -1,0 +1,64 @@
+appId: com.electron.app
+productName: electron-app
+directories:
+  buildResources: build
+  # 【建议添加】明确指定打包后的输出目录
+  output: dist
+
+files:
+  # 包含electron-vite构建后的应用文件（默认在'out'目录）
+  - 'out/**/*'
+  # 排除不需要打包的源文件和配置文件
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+
+# 【核心】添加此项以包含你的JRE和JAR文件
+extraResources:
+  - from: './build/jre'           # 你的自定义JRE文件夹
+    to: 'jre'                     # 在最终应用的`resources`目录下创建`jre`文件夹
+  - from: './build/myapp-backend.jar'  # 你的Java应用JAR包，请替换`your-app.jar`为实际文件名
+    to: '.'                       # 将JAR包直接放在`resources`目录根下
+
+# 【注意】如果你的JAR在asar包内也需要访问，可保留此项，否则可考虑移除以避免冲突
+asarUnpack:
+  - resources/**
+
+win:
+  executableName: electron-app
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+
+# ... (mac, linux等其他配置保持不变)
+mac:
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    - NSCameraUsageDescription: Application requests access to the device's camera.
+    - NSMicrophoneUsageDescription: Application requests access to the device's microphone.
+    - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
+    - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
+  notarize: false
+dmg:
+  artifactName: ${name}-${version}.${ext}
+
+linux:
+  target:
+    - AppImage
+    - snap
+    - deb
+  maintainer: electronjs.org
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+
+npmRebuild: false
+publish:
+  provider: generic
+  url: https://example.com/auto-updates
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/

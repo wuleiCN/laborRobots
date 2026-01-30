@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>启动中...</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(to right, #fff7e7, #fdf1df, #fcefde, #ffefeb);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        overflow: hidden;
+      }
+
+      .splash-container {
+        text-align: center;
+        max-width: 500px;
+        padding: 30px;
+      }
+
+      .logo {
+        height: 120px;
+        margin-bottom: 24px;
+        animation: pulse 2s infinite;
+      }
+
+      .status-text {
+        font-size: 18px;
+        color: #383838;
+        margin-bottom: 24px;
+        min-height: 24px;
+        opacity: 0.9;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e0e0e0;
+        border-top: 4px solid #ff8d1a;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 16px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .error {
+        color: #ff6b6b;
+        font-weight: 500;
+        animation: shake 0.5s;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-5px);
+        }
+        40%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="splash-container">
+      <!-- 替换为你自己的 Logo -->
+      <img src="./src/assets/logo.png" alt="Logo" class="logo" />
+      <div id="status" class="status-text">正在初始化应用(15s)</div>
+      <div class="spinner"></div>
+    </div>
+
+    <script>
+      // 等待 DOM 加载完成
+      document.addEventListener('DOMContentLoaded', () => {
+        const statusEl = document.getElementById('status')
+        const stages = [
+          [0, '正在初始化应用'],
+          [3, '启动模块中'],
+          [7, '正在启动服务'],
+          [11, '启动服务完成'],
+          [14, '加载服务中']
+        ]
+
+        let totalSeconds = 15
+        let elapsed = 0 // 已过去秒数
+
+        function updateStatus() {
+          // 找到当前阶段（从后往前找，确保匹配最新阶段）
+          let currentText = ''
+          for (let i = stages.length - 1; i >= 0; i--) {
+            if (elapsed >= stages[i][0]) {
+              currentText = stages[i][1]
+              break
+            }
+          }
+
+          const remaining = totalSeconds - elapsed
+          if (remaining > 0) {
+            statusEl.textContent = `${currentText}（${remaining}s）`
+          } else {
+            statusEl.textContent = '服务就绪，即将进入'
+          }
+        }
+
+        function cleanupAndClose() {
+          if (timer) clearInterval(timer)
+          setTimeout(() => {
+            if (window.electron?.ipcRenderer) {
+              window.electron.ipcRenderer.send('splash-close')
+            } else {
+              window.close()
+            }
+          }, 300)
+        }
+        // 安全检查
+        if (!window.electron || !window.electron.on) {
+          console.error('Electron API not available')
+          return
+        }
+
+        if (window.electron && window.electron.on) {
+          // 收到任意真实事件，立即停止模拟倒计时
+          const handleRealEvent = (msg) => {
+            if (timer) {
+              clearInterval(timer)
+              timer = null
+            }
+            statusEl.textContent = msg
+          }
+
+          window.electron.on('service-status', handleRealEvent)
+          window.electron.on('java-ready', () => {
+            clearInterval(timer)
+            statusEl.textContent = '服务就绪，即将进入...'
+            setTimeout(() => {
+              // 不要直接 close，而是通知主进程
+              window.electron.send('splash-close')
+            }, 300)
+          })
+          window.electron.on('java-failed', (message) => {
+            if (timer) clearInterval(timer)
+            statusEl.innerHTML = `<span class="error">❌ 启动失败：${message || '未知错误'}</span>`
+            setTimeout(() => {
+              window.electron.ipcRenderer.send('splash-error-close')
+            }, 5000)
+          })
+        } else {
+          console.warn('Electron API not available, using simulated mode.')
+        }
+        updateStatus() // 初始状态
+
+        timer = setInterval(() => {
+          elapsed++
+          // 如果已收到真实事件（timer 被清空），则不再更新
+          if (!timer) return
+
+          updateStatus()
+
+          if (elapsed >= totalSeconds) {
+            clearInterval(timer)
+            cleanupAndClose()
+          }
+        }, 1000)
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+.tab-scroll-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 62px;
+  padding: 16px 41px;
+  overflow-x: auto;
+  /* 隐藏浏览器默认滚动条 */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  /* 禁止文本选中（拖拽时更顺滑） */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tab-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab项基础样式 */
+.tab-item {
+  padding: 10px 22px;
+  border-radius: 24px;
+  background: linear-gradient(to bottom, #fff8f2, #fff8f2, #fcefde);
+  cursor: pointer;
+  flex-shrink: 0; /* 禁止压缩，保持固定宽度 */
+  transition: background 0.2s ease;
+  width: 204px;
+  height: 75px;
+  text-align: center;
+  color: #383838;
+  font-size: 25px;
+  line-height: 50px;
+}
+
+/* 激活态Tab样式 */
+.tab-active {
+  background: #ff9f0a;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 拖拽时禁止事件冒泡（可选，防止点击冲突） */
+.tab-item {
+  pointer-events: auto;
+}
+.tab-scroll-bg {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  margin: 0 25px;
+  z-index: 1;
+  top: 62px;
+  .tab-ponit {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff9f0a;
+  }
+  .tab-line {
+    width: 1200px;
+    border: 2px solid #fcefde;
+    height: 2px;
+  }
+}

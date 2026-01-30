@@ -1,0 +1,74 @@
+
+/* 自定义全局 CssVar */
+:root {
+  --ev-c-gray: #808080;
+  --ev-m-l-r: 40px;
+  --ev-m-b: 15px;
+  --ev-m-l: 30px;
+  --ev-c-btn: linear-gradient(to bottom, #FFBF01, #FFAC0B, #FF9C13);
+
+}
+
+.title-grey {
+  color: var(--ev-c-gray);
+}
+
+.m-0-40 {
+  margin: 0 var(--ev-m-l-r);
+}
+.m-0-60 {
+  margin: 0 67px;
+}
+
+.m-b-15 {
+  margin-bottom: var(--ev-m-b);
+}
+
+.m-l-30 {
+  margin-left: var(--ev-m-l);
+}
+.m-l-40 {
+  margin-right: 40px;
+}
+
+.title-black {
+  color: var(--ev-c-black);
+}
+
+.title-style {
+  font-weight: 500;
+  font-size: 23px;
+  color: #383838;
+}
+
+.f-a-center {
+  display: flex;
+  align-items: center;
+}
+
+.f-c-j-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.btn {
+  background: var(--ev-c-btn);
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.single-line-ellipsis {
+  white-space: nowrap;      /* 禁止换行 */
+  overflow: hidden;         /* 隐藏超出内容 */
+  text-overflow: ellipsis;  /* 显示省略号 */
+}
+.el-dialog {
+  text-align: center;
+  border: 1.5px solid #ff8d1a;
+  border-radius: 25px;
+  // padding: 0 25px;
+  background: #fcefdd;
+}

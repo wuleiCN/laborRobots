@@ -1,0 +1,74 @@
+{
+  "name": "labor-robots",
+  "version": "1.0.0",
+  "description": "An Electron application with Vue",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/你的用户名/你的仓库名.git"
+  },
+  "main": "./out/main/index.js",
+  "author": "yzt.com",
+  "homepage": "https://electron-vite.org",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --cache .",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "clean": "rd /s /q dist\\win-unpacked 2>nul || rmdir /s /q dist\\win-unpacked 2>nul",
+    "build": "electron-vite build",
+    "postinstall": "electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.yztzn.laborRobots",
+    "productName": "labor-robots",
+    "directories": {
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "wuleiCN",
+        "repo": "your-electron-app"
+      }
+    ]
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@element-plus/icons-vue": "^2.3.2",
+    "axios": "^1.13.2",
+    "dayjs": "^1.11.19",
+    "electron-updater": "^6.7.3",
+    "element-plus": "^2.12.0",
+    "html2canvas": "^1.4.1",
+    "pinia": "^3.0.4",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "serve-handler": "^6.1.6",
+    "signature_pad": "^5.1.3",
+    "simple-keyboard": "^3.8.93",
+    "terser": "^5.44.1",
+    "update-electron-app": "^3.1.2",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config": "^2.1.0",
+    "@electron-toolkit/eslint-config-prettier": "^3.0.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "electron": "^38.1.2",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^4.0.1",
+    "eslint": "^9.36.0",
+    "eslint-plugin-vue": "^10.4.0",
+    "prettier": "^3.6.2",
+    "sass": "^1.97.1",
+    "sass-embedded": "^1.97.0",
+    "video.js": "^8.23.4",
+    "vite": "^7.1.6",
+    "vue": "^3.5.21",
+    "vue-eslint-parser": "^10.2.0"
+  }
+}

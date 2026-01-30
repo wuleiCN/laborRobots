@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Electron</title>
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <!-- <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    /> -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self' file:;
+        script-src 'self' 'unsafe-inline' file:;
+        style-src 'self' 'unsafe-inline';
+        font-src 'self' data:;
+        img-src 'self' data: https: http://vibktprfx-prod-prod-damo-eas-cn-shanghai.oss-cn-shanghai.aliyuncs.com;
+        media-src 'self' https:;
+        connect-src 'self' http://127.0.0.1:8070 http://127.0.0.1:5173 http://127.0.0.1:8083 ws://127.0.0.1:19880 ws://127.0.0.1:3000 https://attnd.wzoj.net https://yzt.yztzn.com/;
+      "
+    />
+  </head>
+
+  <body>
+    <div id="app"></div>
+    <!-- <script src="/CSHTReadCard.js"></script> -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
